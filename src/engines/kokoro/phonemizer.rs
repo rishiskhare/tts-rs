@@ -204,6 +204,16 @@ fn run_espeak(input: &str, lang: &str, espeak: &EspeakConfig) -> Result<String, 
     if let Some(bin_dir) = espeak.bin_path.as_deref().and_then(|p| p.parent()) {
         cmd.env("LD_LIBRARY_PATH", bin_dir);
     }
+
+    // Suppress the console window that Windows flashes when spawning a
+    // console application (espeak-ng.exe).
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x08000000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+
     let mut child = cmd
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
