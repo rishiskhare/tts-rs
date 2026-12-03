@@ -1,5 +1,7 @@
 # tts-rs
 
+> **Archived.** This crate is no longer maintained. The Kokoro engine now lives inside [Parrot](https://github.com/rishiskhare/parrot).
+
 A Rust library for text-to-speech synthesis using the [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) neural TTS model via ONNX inference.
 
 ## Features
